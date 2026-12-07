@@ -1,0 +1,127 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Nunito,sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.abs{position:absolute}
+.center{left:50%;top:50%}
+#bg{inset:0;position:absolute}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.06) 2px,transparent 2px);background-size:90px 90px}
+#glow{position:absolute;width:1400px;height:1400px;left:-160px;top:260px;border-radius:50%;background:radial-gradient(circle,rgba(242,196,78,.45),transparent 60%)}
+.h{font-weight:900;color:#141414;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.card{background:#fff;border-radius:44px;box-shadow:0 24px 60px rgba(90,60,0,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+.card b{font-size:52px;color:#141414}
+.chip{background:#fff;border-radius:40px;display:flex;align-items:center;gap:30px;padding:30px 44px;box-shadow:0 20px 50px rgba(90,60,0,.22)}
+.chip .t{font-size:58px;font-weight:900;color:#141414}
+.chip .s{font-size:38px;font-weight:800;color:#7A7A80}
+.phone{border-radius:80px;background:#111;padding:20px;box-shadow:0 50px 100px rgba(0,0,0,.35)}
+.phone img{display:block;width:100%;border-radius:62px}
+.btn{background:#141414;color:#fff;border-radius:34px;font-weight:900;font-size:56px;padding:34px 60px;white-space:nowrap}
+.code{background:#fff;border:6px dashed #141414;border-radius:36px;padding:26px 56px;font-size:104px;font-weight:900;letter-spacing:.05em;color:#141414;white-space:nowrap}
+</style></head><body>
+<div id="stage">
+  <div id="bg"></div>
+  <div id="glow"></div>
+  <div id="grid"></div>
+
+  <!-- S1 logo intro -->
+  <img id="s1logo" class="abs" src="logo_new_white.png" style="width:880px">
+
+  <!-- S2 slogan -->
+  <div id="s2a" class="abs h" style="font-size:150px;left:90px;top:520px">Tu sogni,</div>
+  <div id="s2b" class="abs h" style="font-size:150px;left:90px;top:690px">noi</div>
+  <div id="s2c" class="abs h" style="font-size:150px;left:90px;top:860px">consegniamo.</div>
+  <img id="s2scooter" class="abs" src="scooter.png" style="width:720px;top:1150px">
+
+  <!-- S3 food -->
+  <div id="s3t" class="abs h" style="font-size:160px;left:90px;top:250px">Che voglia?</div>
+  <div id="f1" class="abs card" style="width:420px;height:440px;left:90px;top:560px"><img src="pizza.png" style="height:230px"><b>Pizza</b></div>
+  <div id="f2" class="abs card" style="width:420px;height:440px;left:570px;top:560px"><img src="burger.png" style="height:200px"><b>Hamburger</b></div>
+  <div id="f3" class="abs card" style="width:420px;height:440px;left:90px;top:1060px"><img src="kebab.png" style="height:230px"><b>Kebab</b></div>
+  <div id="f4" class="abs card" style="width:420px;height:440px;left:570px;top:1060px"><img src="drink.png" style="height:230px"><b>Bevande</b></div>
+
+  <!-- S4 app -->
+  <div id="s4t" class="abs h" style="font-size:130px;left:90px;top:200px;line-height:1.05">A casa<br>o al tavolo.</div>
+  <div id="s4phone" class="abs phone" style="width:640px;left:220px;top:560px"><img src="app_screen_clean.png"></div>
+  <div id="c1" class="abs chip" style="left:60px;top:1250px;border:6px solid #E9A93A"><img src="scooter.png" style="width:170px"><div><div class="t">Consegna</div><div class="s">A casa tua</div></div></div>
+  <div id="c2" class="abs chip" style="left:380px;top:1520px"><img src="plate.png" style="width:150px"><div><div class="t">Al tavolo</div><div class="s">Ordina dal locale</div></div></div>
+
+  <!-- S5 offer -->
+  <div id="s5a" class="abs h" style="font-size:90px;width:1080px;text-align:center;left:0;top:520px">Primo ordine?</div>
+  <div id="s5b" class="abs h" style="font-size:440px;width:1080px;text-align:center;left:0;top:640px;letter-spacing:-.03em">-3€</div>
+  <div id="s5c" class="abs" style="left:50%;top:1180px"><div class="code">BENVENUTO</div></div>
+
+  <!-- S6 end card -->
+  <img id="s6logo" class="abs" src="logo_new.png" style="width:800px;left:140px;top:640px">
+  <img id="s6scooter" class="abs" src="scooter.png" style="width:420px;left:330px;top:300px">
+  <div id="s6btn" class="abs" style="left:50%;top:1100px"><div class="btn">📲 Scarica l'app</div></div>
+  <div id="s6sub" class="abs h" style="font-size:52px;width:1080px;text-align:center;left:0;top:1320px;color:#141414">link in bio</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const outCubic=x=>1-Math.pow(1-x,3);
+const outBack=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const inCubic=x=>x*x*x;
+function vis(el,o,tf){el.style.opacity=o;el.style.transform=tf||'';el.style.visibility=o<=0.001?'hidden':'visible'}
+// scene windows (seconds)
+const S=[[0,2.6],[2.6,5.4],[5.4,8.4],[8.4,11.4],[11.4,13.6],[13.6,15.5]];
+function win(t,i){const[a,b]=S[i];return{in:p(t,a,a+.5),out:p(t,b-.35,b),on:t>=a-0.01&&t<b}}
+window.setTime=function(t){
+  // background: black for intro, yellow after
+  const bgMix=p(t,2.3,2.8);
+  $('bg').style.background=`linear-gradient(180deg, rgba(251,233,160,${bgMix}), rgba(242,196,78,${bgMix})), #0E0E0E`;
+  $('grid').style.opacity=1-bgMix*0.7;
+  $('glow').style.opacity=(1-bgMix)*(0.6+0.4*Math.sin(t*2));
+  $('glow').style.transform=`scale(${1+0.05*Math.sin(t*1.5)})`;
+
+  // S1 logo: scale in, slight float, exit up
+  let w=win(t,0);
+  { const e=outBack(p(t,0.2,1.2)), ex=inCubic(w.out);
+    vis($('s1logo'), Math.min(p(t,0.2,0.7),1-ex), `translate(${100}px, ${810-ex*200}px) scale(${0.6+0.4*e})`); }
+
+  // S2 slogan words pop in sequence, scooter drives across
+  w=win(t,1);
+  ['s2a','s2b','s2c'].forEach((id,i)=>{const a=S[1][0]+0.15+i*0.3;const e=outBack(p(t,a,a+0.45));const ex=inCubic(w.out);
+    vis($(id), w.on?Math.min(p(t,a,a+0.2),1-ex):0, `translateY(${(1-e)*80 - ex*120}px) scale(${0.9+0.1*e})`)});
+  { const k=p(t,S[1][0]+0.6,S[1][1]); const x=-760+ (outCubic(k))*1300; const bob=Math.sin(t*18)*6;
+    vis($('s2scooter'), w.on?1:0, `translate(${x}px, ${bob}px)`); }
+
+  // S3 food cards
+  w=win(t,2);
+  { const e=outCubic(p(t,S[2][0],S[2][0]+0.45)), ex=inCubic(w.out);
+    vis($('s3t'), w.on?Math.min(e,1-ex):0, `translateX(${(1-e)*-120}px)`); }
+  ['f1','f2','f3','f4'].forEach((id,i)=>{const a=S[2][0]+0.35+i*0.25;const e=outBack(p(t,a,a+0.5));const ex=inCubic(w.out);
+    const wob=Math.sin((t-a)*4+i)*3;
+    vis($(id), w.on?Math.min(p(t,a,a+0.15),1-ex):0, `scale(${Math.max(0,e)*(1-ex*0.3)}) rotate(${(1-e)*-12+wob*0.4}deg)`)});
+
+  // S4 app phone
+  w=win(t,3);
+  { const e=outCubic(p(t,S[3][0],S[3][0]+0.5)), ex=inCubic(w.out);
+    vis($('s4t'), w.on?Math.min(e,1-ex):0, `translateY(${(1-e)*-80}px)`);
+    const ph=outCubic(p(t,S[3][0]+0.2,S[3][0]+0.9));
+    vis($('s4phone'), w.on?Math.min(ph*2,1-ex):0, `translateY(${(1-ph)*900}px) rotate(${-3+3*Math.sin(t)}deg)`);
+    [['c1',1.0],['c2',1.4]].forEach(([id,d])=>{const a=S[3][0]+d;const e2=outBack(p(t,a,a+0.45));
+      vis($(id), w.on?Math.min(p(t,a,a+0.15),1-ex):0, `scale(${Math.max(0,e2)}) translateY(${Math.sin(t*3+d)*8}px)`)}); }
+
+  // S5 offer
+  w=win(t,4);
+  { const ex=inCubic(w.out);
+    const a=outCubic(p(t,S[4][0],S[4][0]+0.35)); vis($('s5a'), w.on?Math.min(a,1-ex):0, `translateY(${(1-a)*60}px)`);
+    const b=outBack(p(t,S[4][0]+0.2,S[4][0]+0.7)); vis($('s5b'), w.on?Math.min(p(t,S[4][0]+0.2,S[4][0]+0.3),1-ex):0, `scale(${0.3+0.7*b})`);
+    const c=outBack(p(t,S[4][0]+0.7,S[4][0]+1.1)); vis($('s5c'), w.on?Math.min(p(t,S[4][0]+0.7,S[4][0]+0.8),1-ex):0, `translateX(-50%) scale(${1.6-0.6*c}) rotate(${(1-c)*-10 - 2}deg)`); }
+
+  // S6 end card
+  w=win(t,5);
+  { const a=outBack(p(t,S[5][0],S[5][0]+0.5)); vis($('s6logo'), w.on?p(t,S[5][0],S[5][0]+0.2):0, `scale(${0.7+0.3*a})`);
+    const s=outCubic(p(t,S[5][0]+0.1,S[5][0]+0.6)); vis($('s6scooter'), w.on?s:0, `translateX(${(1-s)*-500}px) translateY(${Math.sin(t*16)*5}px)`);
+    const b=outBack(p(t,S[5][0]+0.4,S[5][0]+0.8)); const pulse=1+0.03*Math.sin(t*8);
+    vis($('s6btn'), w.on?p(t,S[5][0]+0.4,S[5][0]+0.5):0, `translateX(-50%) scale(${Math.max(0,b)*pulse})`);
+    vis($('s6sub'), w.on?p(t,S[5][0]+0.7,S[5][0]+1.0):0); }
+};
+window.setTime(0);
+</script>
+</body></html>
