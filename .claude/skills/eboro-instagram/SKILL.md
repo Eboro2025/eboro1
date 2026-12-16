@@ -31,9 +31,10 @@ images/videos straight into the chat so they can long-press and save them on the
 - Categories: Cibo, Animali, Convenienza, Alcolici (more may exist; ask before naming others).
 - Food types: Pizza, Hamburger, Kebab, Bevande.
 - Student account: partner venues apply the discount automatically.
-- Code BENVENUTO = 3€ off the first order (ask the owner to confirm it is still active).
+- Code INSTA3 = 3€ off the first order (the Instagram code, replaced BENVENUTO in Dec 2026).
+- Delivery in Milano until 7 in the morning (night delivery is a key selling point). Drinks are available.
 - App link for bios/stickers: https://eboro.it/app
-- Profile: name "Eboro | Consegna Milano" (the name field is searchable). Bio ends with "👇 Ordina ora sull'app" right above the link; keep the bio under 150 UTF-16 characters (emoji count as 2).
+- Profile: name "Eboro | Consegna Milano" (the name field is searchable). Current bio (written by the owner): "🛵 Delivery a Milano fino alle 7 del mattino / 🍕 Pizza, burger, kebab e drink / 🎁 -3€ sul primo ordine: INSTA3 / 👇 Ordina ora sull'app". It ends with the CTA right above the link; keep the bio under 150 UTF-16 characters (emoji count as 2).
 - Known numbers (Dec 2026, from the owner): 127 profile visits, 9 link taps. Priority: Reels 3–4×/week, keyword captions, explicit link CTA.
 - Do not invent prices, restaurants, delivery times or payment methods.
 
