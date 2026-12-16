@@ -33,6 +33,8 @@ images/videos straight into the chat so they can long-press and save them on the
 - Student account: partner venues apply the discount automatically.
 - Code BENVENUTO = 3€ off the first order (ask the owner to confirm it is still active).
 - App link for bios/stickers: https://eboro.it/app
+- Profile: name "Eboro | Consegna Milano" (the name field is searchable). Bio ends with "👇 Ordina ora sull'app" right above the link; keep the bio under 150 UTF-16 characters (emoji count as 2).
+- Known numbers (Dec 2026, from the owner): 127 profile visits, 9 link taps. Priority: Reels 3–4×/week, keyword captions, explicit link CTA.
 - Do not invent prices, restaurants, delivery times or payment methods.
 
 ## Files

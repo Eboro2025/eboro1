@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Nunito,sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#photo{position:absolute;left:0;top:0;height:1920px;width:3520px;max-width:none;transform-origin:0 0}
+.shade{position:absolute;left:0;right:0}
+.line{position:absolute;left:70px;right:70px;color:#fff;font-weight:900;line-height:1.02;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.line em{font-style:normal;color:#F2C44E}
+#cta{position:absolute;left:50%;bottom:260px;background:#fff;color:#141414;border-radius:36px;padding:34px 60px;font-weight:900;font-size:56px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#logo{position:absolute;left:190px;top:820px;width:700px}
+#fade{position:absolute;inset:0;background:#141414}
+</style></head><body>
+<div id="stage">
+  <img id="photo" src="milano_scooter_clean.jpg">
+  <div class="shade" style="top:0;height:900px;background:linear-gradient(180deg,rgba(0,0,0,.75),transparent)"></div>
+  <div class="shade" style="bottom:0;height:700px;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent)"></div>
+  <div id="l1" class="line" style="top:230px;font-size:150px">Hai fame?</div>
+  <div id="l2" class="line" style="top:230px;font-size:120px">Pizza, burger<br>e kebab <em>a domicilio</em></div>
+  <div id="l3" class="line" style="top:230px;font-size:150px">a <em>Milano.</em></div>
+  <div id="cta">👇 Ordina ora sull'app</div>
+  <div id="fade"></div>
+  <img id="logo" src="logo_new_white.png">
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const outBack=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function show(el,a,b,t){const i=outBack(p(t,a,a+0.45)),o=p(t,b-0.3,b);el.style.opacity=Math.min(p(t,a,a+0.15),1-o);el.style.transform=`translateY(${(1-i)*80-o*60}px) scale(${0.92+0.08*i})`;}
+window.setTime=function(t){
+  // slow pan from the scooter front to the rider, with a gentle push-in
+  const k=ease(p(t,0,10));
+  const sc=1+0.12*k, x=-760-1250*k, y=-60*k;
+  $('photo').style.transform=`translate(${x}px,${y}px) scale(${sc})`;
+  show($('l1'),0.3,2.6,t); show($('l2'),2.6,5.6,t); show($('l3'),5.6,8.6,t);
+  const c=outBack(p(t,6.2,6.7)); $('cta').style.opacity=p(t,6.2,6.35)*(1-p(t,9.6,9.9)); $('cta').style.transform=`translateX(-50%) scale(${Math.max(0,c)*(1+0.03*Math.sin(t*7))})`;
+  // end card
+  const f=p(t,9.7,10.2); $('fade').style.opacity=f;
+  const l=outBack(p(t,10.0,10.6)); $('logo').style.opacity=p(t,10.0,10.2); $('logo').style.transform=`scale(${0.7+0.3*l})`;
+};
+setTime(0);
+</script>
+</body></html>
