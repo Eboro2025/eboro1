@@ -449,7 +449,7 @@ class MyApp2 extends State<MyHomePage> {
             TextButton(
               onPressed: () {
                 final url = Platform.isIOS
-                    ? 'https://apps.apple.com/app/eboro/id6670428798'
+                    ? 'https://apps.apple.com/app/eboro/id1626529297'
                     : 'https://play.google.com/store/apps/details?id=com.codiano.eboro';
                 launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
               },

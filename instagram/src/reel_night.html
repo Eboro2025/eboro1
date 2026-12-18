@@ -1,0 +1,86 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0B0E1C;font-family:Nunito,sans-serif}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#1B2246 0%,#0B0E1C 60%,#07080F 100%)}
+.star{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff}
+#moon{position:absolute;width:260px;height:260px;border-radius:50%;left:720px;top:170px;background:#F2C44E;box-shadow:0 0 120px rgba(242,196,78,.55)}
+#moonbite{position:absolute;width:230px;height:230px;border-radius:50%;left:800px;top:140px;background:#141A36}
+#clock{position:absolute;left:0;right:0;top:560px;text-align:center;font-family:Montserrat,sans-serif;font-weight:900;font-size:300px;color:#F2C44E;letter-spacing:.02em;text-shadow:0 0 60px rgba(242,196,78,.45);font-variant-numeric:tabular-nums}
+.line{position:absolute;left:70px;right:70px;text-align:center;color:#fff;font-weight:900;line-height:1.05}
+.line em{font-style:normal;color:#F2C44E}
+#road{position:absolute;left:0;right:0;top:1700px;height:8px;background:repeating-linear-gradient(90deg,#F2C44E 0 80px,transparent 80px 160px);opacity:.6}
+#scooter{position:absolute;top:1420px;width:420px}
+#beam{position:absolute;top:1490px;width:500px;height:200px;background:linear-gradient(90deg,rgba(242,196,78,.45),transparent);clip-path:polygon(0 40%,100% 0,100% 100%,0 60%)}
+.food{position:absolute;top:1080px;height:230px}
+#code{position:absolute;left:50%;top:1100px;background:#F2C44E;color:#141414;border-radius:36px;padding:26px 60px;font-size:120px;font-weight:900;letter-spacing:.05em;white-space:nowrap}
+#logo{position:absolute;left:190px;top:780px;width:700px}
+#cta{position:absolute;left:50%;top:1120px;background:#fff;color:#141414;border-radius:36px;padding:34px 60px;font-weight:900;font-size:58px;white-space:nowrap}
+</style></head><body>
+<div id="stage">
+  <div id="stars"></div>
+  <div id="moon"></div><div id="moonbite"></div>
+  <div id="l1" class="line" style="top:340px;font-size:110px">Fame alle</div>
+  <div id="clock">03:00</div>
+  <div id="l2" class="line" style="top:1040px;font-size:96px">Tutto chiuso? 😴</div>
+  <div id="l3" class="line" style="top:930px;font-size:92px">Eboro <em>consegna</em><br>fino alle 7<br>del mattino.</div>
+  <div id="road"></div>
+  <div id="beam"></div>
+  <img id="scooter" src="scooter.png">
+  <img id="f1" class="food" src="pizza.png" style="left:110px">
+  <img id="f2" class="food" src="burger.png" style="left:330px;height:190px;top:1100px">
+  <img id="f3" class="food" src="kebab.png" style="left:560px">
+  <img id="f4" class="food" src="drink.png" style="left:800px">
+  <div id="l4" class="line" style="top:1380px;font-size:78px">Pizza, burger, kebab <em>e drink</em></div>
+  <div id="l5" class="line" style="top:860px;font-size:96px">Primo ordine? <em>-3€</em></div>
+  <div id="code">INSTA3</div>
+  <img id="logo" src="logo_new_white.png">
+  <div id="cta">👇 Ordina ora sull'app</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const outBack=x=>{const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const outCubic=x=>1-Math.pow(1-x,3);
+let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const stars=[]; for(let i=0;i<90;i++){const s=document.createElement('div');s.className='star';s.style.left=rnd()*1080+'px';s.style.top=rnd()*1300+'px';$('stars').appendChild(s);stars.push({el:s,ph:rnd()*6,sz:.4+rnd()})}
+function vis(el,o,tf){el.style.opacity=o;el.style.transform=tf||'';el.style.visibility=o<=0.001?'hidden':'visible'}
+function pop(el,a,b,t,base=''){const i=outBack(p(t,a,a+0.45)),o=p(t,b-0.3,b);vis(el,Math.min(p(t,a,a+0.15),1-o),`${base} translateY(${(1-i)*70-o*50}px) scale(${0.9+0.1*i})`)}
+const pad=n=>String(n).padStart(2,'0');
+window.setTime=function(t){
+  stars.forEach((s,i)=>{s.el.style.opacity=.35+.65*Math.abs(Math.sin(t*1.5+s.ph));s.el.style.transform=`scale(${s.sz})`});
+  $('moon').style.transform=$('moonbite').style.transform=`translateY(${Math.sin(t*.8)*8}px)`;
+  // S1 0–5.2: "Fame alle 03:00" ticking, then "Tutto chiuso?"
+  pop($('l1'),0.2,5.2,t);
+  // S2 clock: shows 03:00 with blinking colon, then during S3 runs 23:00 -> 07:00
+  let txt;
+  if(t<5.2){txt='03:00';}
+  else {const k=outCubic(p(t,5.6,9.0)); const mins=23*60+k*8*60; const h=Math.floor(mins/60)%24, m=Math.floor(mins%60/5)*5; txt=pad(h)+':'+pad(m);}
+  $('clock').textContent=txt;
+  const ck=outBack(p(t,0.6,1.1)); const cOut=p(t,9.4,9.8);
+  vis($('clock'),Math.min(p(t,0.6,0.75),1-cOut),`translateY(${t>5.2?-60:0}px) scale(${(0.6+0.4*ck)*(t>5.2?0.75:1)})`);
+  pop($('l2'),2.4,5.2,t);
+  // S3 5.2–9.8: night delivery + scooter driving with headlight
+  pop($('l3'),5.3,9.8,t);
+  const sk=p(t,5.5,9.6); const sx=-480+sk*1600; const on=t>5.4&&t<9.8;
+  vis($('scooter'),on?1:0,`translate(${sx}px,${Math.sin(t*20)*5}px)`);
+  vis($('beam'),on?.9:0,`translateX(${sx+330}px)`);
+  vis($('road'),on?.6:0,`translateX(${-(t*400)%160}px)`);
+  // S4 9.8–12.6: food
+  ['f1','f2','f3','f4'].forEach((id,i)=>{const a=9.9+i*0.18;const e=outBack(p(t,a,a+0.45));const o=p(t,12.3,12.6);
+    vis($(id),Math.min(p(t,a,a+0.1),1-o),`scale(${Math.max(0,e)}) rotate(${Math.sin(t*3+i)*6}deg)`)});
+  pop($('l4'),10.4,12.6,t);
+  // S5 12.6–15: offer
+  pop($('l5'),12.7,15.0,t);
+  {const e=outBack(p(t,13.0,13.45)); const o=p(t,14.7,15.0); vis($('code'),Math.min(p(t,13.0,13.1),1-o),`translateX(-50%) scale(${(1.5-0.5*e)}) rotate(${(1-e)*-8-2}deg)`)}
+  // S6 15–17: logo + CTA
+  {const e=outBack(p(t,15.1,15.6)); vis($('logo'),p(t,15.1,15.3),`scale(${0.7+0.3*e})`);
+   const c=outBack(p(t,15.5,15.9)); vis($('cta'),p(t,15.5,15.6),`translateX(-50%) scale(${Math.max(0,c)*(1+0.03*Math.sin(t*7))})`)}
+  $('moon').style.opacity=$('moonbite').style.opacity=1-p(t,14.8,15.2)*0.7;
+};
+setTime(0);
+</script>
+</body></html>
